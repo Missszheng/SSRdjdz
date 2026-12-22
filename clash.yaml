@@ -1,45 +1,24 @@
+# 全球免费节点情报台合并订阅（Clash / Mihomo）
+# 生成：2026-12-22，6 个协议级真连接测通节点（两遍，≤5秒）按经节点延迟升序
+# 真测位置：Muse 虚拟机经其中转用 Mihomo 内核逐节点抓取 generate_204，非你的设备延迟，不保证手机网络一定通，请在客户端测速为准
+# 免费节点勿用于银行/邮箱/支付登录或私密文件
 mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: info
 ipv6: false
 proxies:
-- name: 台湾3|@ripaojiedian
-  type: anytls
-  server: er8u54dh.df6h451rh.xin
-  port: 443
+- name: 🏳[www.v2nodes.com] vless-
+  type: vless
+  server: 104.18.109.147
+  port: 2052
   udp: true
-  password: 2902c46c8493
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- name: 🇺🇸US_18|2.3MB/s
-  type: vmess
-  server: 173.232.182.116
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: 🇸🇪[www.v2nodes.com] ss-SE-1625...
-  type: ss
-  server: 45.159.13.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸US_5|1.4MB/s
-  type: vmess
-  server: 173.232.182.116
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
 - name: 台湾|@ripaojiedian
   type: anytls
   server: mfjh645drfj1dr6j5.df6h451rh.xin
@@ -47,15 +26,6 @@ proxies:
   udp: true
   password: 0324fbc29561
   sni: px.ads.linkedin.com
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: 香港|@ripaojiedian
-  type: anytls
-  server: 56481.df6h451rh.xin
-  port: 443
-  udp: true
-  password: 2902c46c8493
-  sni: images.ctfassets.net
   client-fingerprint: chrome
   skip-cert-verify: true
 - name: 台湾2|@ripaojiedian
@@ -67,31 +37,54 @@ proxies:
   sni: docs.microsoft.com
   client-fingerprint: chrome
   skip-cert-verify: true
+- name: 香港|@ripaojiedian
+  type: anytls
+  server: 56481.df6h451rh.xin
+  port: 443
+  udp: true
+  password: 2902c46c8493
+  sni: images.ctfassets.net
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 香港3|@ripaojiedian
+  type: anytls
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  udp: true
+  password: 2902c46c8493
+  sni: docs.microsoft.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 🇦🇹[www.v2nodes.com] ss-AT-1614...
+  type: ss
+  server: 152.53.1.57
+  port: 8388
+  cipher: chacha20-ietf-poly1305
+  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
+  udp: true
 proxy-groups:
 - name: 节点选择
   type: select
   proxies:
   - 自动选择
   - DIRECT
-  - 台湾3|@ripaojiedian
-  - 🇺🇸US_18|2.3MB/s
-  - 🇸🇪[www.v2nodes.com] ss-SE-1625...
-  - 🇺🇸US_5|1.4MB/s
+  - 🏳[www.v2nodes.com] vless-
   - 台湾|@ripaojiedian
-  - 香港|@ripaojiedian
   - 台湾2|@ripaojiedian
+  - 香港|@ripaojiedian
+  - 香港3|@ripaojiedian
+  - 🇦🇹[www.v2nodes.com] ss-AT-1614...
 - name: 自动选择
   type: url-test
-  url: http://www.gstatic.com/generate_204
+  proxies:
+  - 🏳[www.v2nodes.com] vless-
+  - 台湾|@ripaojiedian
+  - 台湾2|@ripaojiedian
+  - 香港|@ripaojiedian
+  - 香港3|@ripaojiedian
+  - 🇦🇹[www.v2nodes.com] ss-AT-1614...
+  url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
-  proxies:
-  - 台湾3|@ripaojiedian
-  - 🇺🇸US_18|2.3MB/s
-  - 🇸🇪[www.v2nodes.com] ss-SE-1625...
-  - 🇺🇸US_5|1.4MB/s
-  - 台湾|@ripaojiedian
-  - 香港|@ripaojiedian
-  - 台湾2|@ripaojiedian
 rules:
 - MATCH,节点选择
